@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<!-- 网页使用的语言 -->
+<html lang="zh-CN">
+<head>
+    <!-- 指定字符集 -->
+    <meta charset="utf-8">
+    <!-- 使用Edge最新的浏览器的渲染方式 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- viewport视口：网页可以根据设置的宽度自动进行适配，在浏览器的内部虚拟一个容器，容器的宽度与设备的宽度相同。
+    width: 默认宽度与设备的宽度相同
+    initial-scale: 初始的缩放比，为1:1 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- 上述3个meta标签*必须*放在最前面，任何其他内容都*必须*跟随其后！ -->
+    <title>用户信息管理系统</title>
+
+    <!-- 1. 导入CSS的全局样式 -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 2. jQuery导入，建议使用1.9以上的版本 -->
+    <script src="/static/js/jquery-2.1.0.min.js"></script>
+    <!-- 3. 导入bootstrap的js文件 -->
+    <script src="/static/js/bootstrap.min.js"></script>
+    <style type="text/css">
+        td, th {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h3 style="text-align: center">出版社列表</h3>
+    <div class="btn-group" style="margin-bottom: 10px">
+        <button type="button" class="btn btn-danger">导航栏</button>
+        <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
+                aria-expanded="false">
+            <span class="caret"></span>
+            <span class="sr-only">Toggle Dropdown</span>
+        </button>
+        <ul class="dropdown-menu">
+            <li><a href="/presslist/">出版社列表</a></li>
+            <li><a href="/booklist/">图书列表</a></li>
+            <li><a href="/booktypelist/">分类集合</a></li>
+        </ul>
+    </div>
+    <form action="/presssearch/" method="post">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="input-group">
+                    <button class="btn btn-primary glyphicon glyphicon-search" type="submit"
+                            style="margin-bottom: 10px">搜索</button>
+                    <input type="text" class="form-control" style="width: 200px;margin-bottom: 10px"
+                           name="pressname" id="pressname" placeholder="输入关键字搜索...">
+                    <span class="input-group-btn">
+                    <!-- 将按钮类型改为submit以提交表单 -->
+                    
+                </span>
+                </div><!-- /input-group -->
+            </div><!-- /.col-lg-6 -->
+        </div><!-- 搜索按钮 -->
+    </form>
+
+
+    <table border="1" class="table table-bordered table-hover">
+        <tr class="success">
+            <th>编号</th>
+            <th>出版社名称</th>
+            <th>出版社地址</th>
+            <th>操作</th>
+        </tr>
+        {% for press in presslist %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ press.pressname }}</td>
+                <td>{{ press.pressaddress }}</td>
+                <td><a class="btn btn-info btn-sm glyphicon glyphicon-pencil"
+                       href="/pressupdate?id={{ press.id }}">修改</a><a
+                        class="btn btn-danger btn-sm glyphicon glyphicon-remove" href="/pressdelete?id={{ press.id }}">删除</a>
+                </td>
+            </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="8" align="center"><a class="btn btn-primary glyphicon glyphicon-plus"
+                                              href="/pressadd/">添加出版社</a></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
